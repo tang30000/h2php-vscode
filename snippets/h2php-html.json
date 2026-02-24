@@ -1,0 +1,106 @@
+{
+    "CSRF Hidden Field": {
+        "prefix": "h2-csrf-field",
+        "body": "<?= $csrfField ?>",
+        "description": "Output CSRF hidden input field"
+    },
+    "PHP Echo": {
+        "prefix": "h2-echo",
+        "body": "<?= htmlspecialchars($${1:var}) ?>",
+        "description": "Safe PHP echo with htmlspecialchars"
+    },
+    "PHP Echo Raw": {
+        "prefix": "h2-echo-raw",
+        "body": "<?= $${1:var} ?>",
+        "description": "PHP echo (raw, no escaping)"
+    },
+    "Partial Include": {
+        "prefix": "h2-partial",
+        "body": "<?php $this->partial('${1:nav}') ?>",
+        "description": "Include a partial template"
+    },
+    "Content Placeholder": {
+        "prefix": "h2-content",
+        "body": "<?= $content ?>",
+        "description": "Layout content placeholder"
+    },
+    "Flash Message Display": {
+        "prefix": "h2-flash-show",
+        "body": [
+            "<?php if (!empty($flash)): ?>",
+            "    <div class=\"alert alert-<?= $flash['key'] ?>\">",
+            "        <?= htmlspecialchars($flash['msg']) ?>",
+            "    </div>",
+            "<?php endif; ?>"
+        ],
+        "description": "Display flash message"
+    },
+    "Foreach Loop": {
+        "prefix": "h2-foreach",
+        "body": [
+            "<?php foreach ($${1:items} as $${2:item}): ?>",
+            "    <${3:div}>",
+            "        <?= htmlspecialchars($${2:item}['${4:name}']) ?>",
+            "    </${3:div}>",
+            "<?php endforeach; ?>"
+        ],
+        "description": "PHP foreach loop in template"
+    },
+    "If Block": {
+        "prefix": "h2-if",
+        "body": [
+            "<?php if (${1:condition}): ?>",
+            "    $2",
+            "<?php endif; ?>"
+        ],
+        "description": "PHP if block in template"
+    },
+    "If-Else Block": {
+        "prefix": "h2-ifelse",
+        "body": [
+            "<?php if (${1:condition}): ?>",
+            "    $2",
+            "<?php else: ?>",
+            "    $3",
+            "<?php endif; ?>"
+        ],
+        "description": "PHP if-else block in template"
+    },
+    "H2PHP Layout Template": {
+        "prefix": "h2-layout",
+        "body": [
+            "<!DOCTYPE html>",
+            "<html lang=\"${1:zh-CN}\">",
+            "<head>",
+            "    <meta charset=\"UTF-8\">",
+            "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+            "    <title><?= $title ?? '${2:H2PHP App}' ?></title>",
+            "    <link rel=\"stylesheet\" href=\"/static/css/style.css\">",
+            "</head>",
+            "<body>",
+            "    <?php \\$this->partial('nav') ?>",
+            "    <main><?= \\$content ?></main>",
+            "    <?php \\$this->partial('footer') ?>",
+            "</body>",
+            "</html>"
+        ],
+        "description": "H2PHP layout template"
+    },
+    "Pagination Links": {
+        "prefix": "h2-pagination",
+        "body": [
+            "<?php if (isset($totalPages) && $totalPages > 1): ?>",
+            "<nav class=\"pagination\">",
+            "    <?php for ($i = 1; $i <= $totalPages; $i++): ?>",
+            "        <?php if ($i == $page): ?>",
+            "            <span class=\"current\"><?= $i ?></span>",
+            "        <?php else: ?>",
+            "            <a href=\"?page=<?= $i ?>\"><?= $i ?></a>",
+            "        <?php endif; ?>",
+            "    <?php endfor; ?>",
+            "</nav>",
+            "<?php endif; ?>"
+        ],
+        "description": "Pagination links"
+    }
+}

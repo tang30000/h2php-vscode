@@ -1,0 +1,107 @@
+{
+    "name": "h2php",
+    "displayName": "H2PHP Framework",
+    "description": "Snippets, commands, and developer tools for the H2PHP lightweight PHP MVC framework",
+    "version": "1.0.0",
+    "publisher": "tang30000",
+    "license": "MIT",
+    "icon": "icon.png",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/tang30000/h2php-vscode"
+    },
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "categories": [
+        "Snippets",
+        "Other"
+    ],
+    "keywords": [
+        "php",
+        "mvc",
+        "h2php",
+        "framework",
+        "lightweight",
+        "snippets"
+    ],
+    "activationEvents": [
+        "workspaceContains:**/lib/Router.php",
+        "workspaceContains:**/lib/Core.php"
+    ],
+    "main": "./src/extension.js",
+    "contributes": {
+        "snippets": [
+            {
+                "language": "php",
+                "path": "./snippets/h2php.json"
+            },
+            {
+                "language": "html",
+                "path": "./snippets/h2php-html.json"
+            }
+        ],
+        "commands": [
+            {
+                "command": "h2php.createController",
+                "title": "H2PHP: Create Controller"
+            },
+            {
+                "command": "h2php.createView",
+                "title": "H2PHP: Create View"
+            },
+            {
+                "command": "h2php.createMiddleware",
+                "title": "H2PHP: Create Middleware"
+            },
+            {
+                "command": "h2php.createJob",
+                "title": "H2PHP: Create Job"
+            },
+            {
+                "command": "h2php.createTask",
+                "title": "H2PHP: Create Task"
+            },
+            {
+                "command": "h2php.migrate",
+                "title": "H2PHP: Run Migrations"
+            },
+            {
+                "command": "h2php.migrateRollback",
+                "title": "H2PHP: Rollback Migrations"
+            },
+            {
+                "command": "h2php.queueWork",
+                "title": "H2PHP: Start Queue Worker"
+            },
+            {
+                "command": "h2php.runTests",
+                "title": "H2PHP: Run Tests"
+            },
+            {
+                "command": "h2php.scheduleRun",
+                "title": "H2PHP: Run Scheduler"
+            },
+            {
+                "command": "h2php.openRoute",
+                "title": "H2PHP: Open Controller for Route"
+            }
+        ],
+        "menus": {
+            "explorer/context": [
+                {
+                    "when": "resourceExtname == .php && resourcePath =~ /app/",
+                    "command": "h2php.createView",
+                    "group": "h2php"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "h2php.openRoute",
+                "key": "ctrl+shift+r",
+                "mac": "cmd+shift+r"
+            }
+        ]
+    }
+}

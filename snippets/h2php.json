@@ -1,0 +1,415 @@
+{
+    "H2PHP Controller": {
+        "prefix": "h2-controller",
+        "body": [
+            "<?php",
+            "class main extends \\\\Lib\\\\Core",
+            "{",
+            "    public function index(): void",
+            "    {",
+            "        $1",
+            "        \\$this->render();",
+            "    }",
+            "}"
+        ],
+        "description": "H2PHP controller class"
+    },
+    "H2PHP Controller with Auth": {
+        "prefix": "h2-controller-auth",
+        "body": [
+            "<?php",
+            "class main extends \\\\Lib\\\\Core",
+            "{",
+            "    protected array \\$skipBefore = ['index'];",
+            "",
+            "    public function before(): void",
+            "    {",
+            "        if (empty(\\$_SESSION['user'])) {",
+            "            \\$this->redirect('/user/login');",
+            "        }",
+            "    }",
+            "",
+            "    public function index(): void",
+            "    {",
+            "        $1",
+            "        \\$this->render();",
+            "    }",
+            "}"
+        ],
+        "description": "H2PHP controller with authentication"
+    },
+    "H2PHP Controller with Middleware": {
+        "prefix": "h2-controller-mw",
+        "body": [
+            "<?php",
+            "class main extends \\\\Lib\\\\Core",
+            "{",
+            "    protected array \\$middleware = ['${1:AuthCheck}'];",
+            "",
+            "    public function index(): void",
+            "    {",
+            "        $2",
+            "        \\$this->render();",
+            "    }",
+            "}"
+        ],
+        "description": "H2PHP controller with middleware"
+    },
+    "H2PHP API Controller": {
+        "prefix": "h2-api",
+        "body": [
+            "<?php",
+            "class main extends \\\\Lib\\\\Core",
+            "{",
+            "    public function index(): void",
+            "    {",
+            "        $rows = \\$this->db->table('${1:table}')->fetchAll();",
+            "        \\$this->success($rows);",
+            "    }",
+            "",
+            "    public function show(int \\$id): void",
+            "    {",
+            "        $row = \\$this->db->table('${1:table}')->where('id=?', [\\$id])->fetch();",
+            "        $row ? \\$this->success($row) : \\$this->fail('Not found', 404);",
+            "    }",
+            "",
+            "    public function create(): void",
+            "    {",
+            "        \\$this->csrfVerify();",
+            "        $id = \\$this->db->table('${1:table}')->insert(\\$_POST);",
+            "        \\$this->success(['id' => $id]);",
+            "    }",
+            "",
+            "    public function update(int \\$id): void",
+            "    {",
+            "        \\$this->db->table('${1:table}')->where('id=?', [\\$id])->update(\\$_POST);",
+            "        \\$this->success();",
+            "    }",
+            "",
+            "    public function delete(int \\$id): void",
+            "    {",
+            "        \\$this->db->table('${1:table}')->where('id=?', [\\$id])->delete();",
+            "        \\$this->success();",
+            "    }",
+            "}"
+        ],
+        "description": "H2PHP RESTful API controller (CRUD)"
+    },
+    "H2PHP Middleware": {
+        "prefix": "h2-middleware",
+        "body": [
+            "<?php",
+            "class ${1:MyMiddleware}",
+            "{",
+            "    public function handle(callable \\$next): void",
+            "    {",
+            "        // Before logic",
+            "        $2",
+            "",
+            "        \\$next();",
+            "",
+            "        // After logic",
+            "    }",
+            "}"
+        ],
+        "description": "H2PHP middleware class"
+    },
+    "H2PHP Job": {
+        "prefix": "h2-job",
+        "body": [
+            "<?php",
+            "class ${1:MyJob}",
+            "{",
+            "    public function handle(array \\$payload): void",
+            "    {",
+            "        $2",
+            "    }",
+            "}"
+        ],
+        "description": "H2PHP queue job class"
+    },
+    "H2PHP Scheduled Task": {
+        "prefix": "h2-task",
+        "body": [
+            "<?php",
+            "class ${1:MyTask}",
+            "{",
+            "    public function handle(): void",
+            "    {",
+            "        $1",
+            "    }",
+            "}"
+        ],
+        "description": "H2PHP scheduled task class"
+    },
+    "DB Table Query": {
+        "prefix": "h2-db-table",
+        "body": "\\$this->db->table('${1:table}')$0",
+        "description": "DB table query start"
+    },
+    "DB Fetch All": {
+        "prefix": "h2-db-all",
+        "body": "\\$${1:rows} = \\$this->db->table('${2:table}')->where('${3:status=?}', [${4:1}])->order('${5:id DESC}')->fetchAll();",
+        "description": "DB fetch all rows"
+    },
+    "DB Fetch One": {
+        "prefix": "h2-db-one",
+        "body": "\\$${1:row} = \\$this->db->table('${2:table}')->where('id=?', [\\$${3:id}])->fetch();",
+        "description": "DB fetch single row"
+    },
+    "DB Insert": {
+        "prefix": "h2-db-insert",
+        "body": "\\$id = \\$this->db->table('${1:table}')->insert([${2:'key' => \\$value}]);",
+        "description": "DB insert record"
+    },
+    "DB Update": {
+        "prefix": "h2-db-update",
+        "body": "\\$this->db->table('${1:table}')->where('id=?', [\\$${2:id}])->update([${3:'key' => \\$value}]);",
+        "description": "DB update record"
+    },
+    "DB Delete": {
+        "prefix": "h2-db-delete",
+        "body": "\\$this->db->table('${1:table}')->where('id=?', [\\$${2:id}])->delete();",
+        "description": "DB delete record"
+    },
+    "DB Count": {
+        "prefix": "h2-db-count",
+        "body": "\\$total = \\$this->db->table('${1:table}')->where('${2:status=?}', [${3:1}])->count();",
+        "description": "DB count rows"
+    },
+    "DB Transaction": {
+        "prefix": "h2-db-transaction",
+        "body": [
+            "\\$this->db->transaction(function(\\$db) {",
+            "    \\$db->table('${1:table}')->insert([${2}]);",
+            "    \\$db->table('${3:table2}')->where('id=?', [${4}])->update([${5}]);",
+            "});"
+        ],
+        "description": "DB transaction closure"
+    },
+    "DB Soft Delete": {
+        "prefix": "h2-db-soft",
+        "body": "\\$this->db->table('${1:table}')->softDeletes()->where('id=?', [\\$${2:id}])->softDelete();",
+        "description": "DB soft delete"
+    },
+    "DB Timestamps": {
+        "prefix": "h2-db-timestamps",
+        "body": "\\$this->db->table('${1:table}')->timestamps()->insert([${2}]);",
+        "description": "DB insert with auto timestamps"
+    },
+    "DB Has Many": {
+        "prefix": "h2-db-hasmany",
+        "body": "\\$${1:items} = \\$this->db->hasMany('${2:table}', '${3:foreign_key}', \\$${4:id})->fetchAll();",
+        "description": "DB hasMany relation"
+    },
+    "DB Belongs To": {
+        "prefix": "h2-db-belongsto",
+        "body": "\\$${1:parent} = \\$this->db->belongsTo('${2:table}', '${3:foreign_key}', \\$${4:row}['${3:foreign_key}'])->fetch();",
+        "description": "DB belongsTo relation"
+    },
+    "DB Cache": {
+        "prefix": "h2-db-cache",
+        "body": "->cache(${1:300})",
+        "description": "DB query cache"
+    },
+    "DB Raw Query": {
+        "prefix": "h2-db-raw",
+        "body": "\\$rows = \\$this->db->query('${1:SELECT * FROM table WHERE id = ?}', [${2}]);",
+        "description": "DB raw SQL query"
+    },
+    "Render Template": {
+        "prefix": "h2-render",
+        "body": "\\$this->render();",
+        "description": "Render current route template"
+    },
+    "Render with Layout": {
+        "prefix": "h2-render-layout",
+        "body": [
+            "\\$this->layout('${1:main}');",
+            "\\$this->set('title', '${2:Page Title}');",
+            "\\$this->render();"
+        ],
+        "description": "Render with layout"
+    },
+    "Set Template Variable": {
+        "prefix": "h2-set",
+        "body": "\\$this->set('${1:key}', ${2:\\$value});",
+        "description": "Pass variable to template"
+    },
+    "JSON Response": {
+        "prefix": "h2-json",
+        "body": "\\$this->json(${1:\\$data});",
+        "description": "Output JSON response"
+    },
+    "Success Response": {
+        "prefix": "h2-success",
+        "body": "\\$this->success(${1:\\$data});",
+        "description": "JSON success response"
+    },
+    "Fail Response": {
+        "prefix": "h2-fail",
+        "body": "\\$this->fail('${1:Error message}');",
+        "description": "JSON fail response"
+    },
+    "Redirect": {
+        "prefix": "h2-redirect",
+        "body": "\\$this->redirect('/${1:path}');",
+        "description": "HTTP redirect"
+    },
+    "Abort": {
+        "prefix": "h2-abort",
+        "body": "\\$this->abort(${1:404}, '${2:Not found}');",
+        "description": "Abort with error page"
+    },
+    "Flash Message": {
+        "prefix": "h2-flash",
+        "body": "\\$this->flash('${1|success,error,warning,info|}', '${2:message}');",
+        "description": "Set flash message"
+    },
+    "Validate Form": {
+        "prefix": "h2-validate",
+        "body": [
+            "\\$v = \\$this->validate(\\$_POST, [",
+            "    '${1:field}' => '${2:required|min_len:3}',",
+            "    $3",
+            "], [",
+            "    '${1:field}' => '${4:Field Name}',",
+            "]);",
+            "",
+            "if (\\$v->fails()) {",
+            "    \\$this->flash('error', \\$v->firstError());",
+            "    \\$this->redirect('/${5:back}');",
+            "}"
+        ],
+        "description": "Form validation with redirect on failure"
+    },
+    "CSRF Field": {
+        "prefix": "h2-csrf",
+        "body": "\\$this->set('csrfField', \\$this->csrfField());",
+        "description": "Pass CSRF field to template"
+    },
+    "CSRF Verify": {
+        "prefix": "h2-csrf-verify",
+        "body": "\\$this->csrfVerify();",
+        "description": "Verify CSRF token"
+    },
+    "File Upload": {
+        "prefix": "h2-upload",
+        "body": [
+            "\\$file = \\$this->upload('${1:file}', '${2:static/uploads}');",
+            "",
+            "if (\\$file->fails()) {",
+            "    \\$this->flash('error', \\$file->error());",
+            "    \\$this->redirect('/${3:back}');",
+            "}",
+            "",
+            "\\$path = \\$file->path();"
+        ],
+        "description": "File upload with validation"
+    },
+    "Send Mail": {
+        "prefix": "h2-mail",
+        "body": "\\$this->mail('${1:to@example.com}', '${2:Subject}', '${3:<p>Content</p>}');",
+        "description": "Send email"
+    },
+    "Send Mail (Advanced)": {
+        "prefix": "h2-mail-adv",
+        "body": [
+            "\\$mail = new \\\\Lib\\\\Mail(\\$this->config['mail']);",
+            "\\$ok = \\$mail->to('${1:to@example.com}')",
+            "    ->subject('${2:Subject}')",
+            "    ->html('${3:<p>Content</p>}')",
+            "    ->send();",
+            "",
+            "if (!\\$ok) {",
+            "    \\$this->log('error', 'Mail failed', ['error' => \\$mail->error()]);",
+            "}"
+        ],
+        "description": "Advanced mail with error handling"
+    },
+    "Log": {
+        "prefix": "h2-log",
+        "body": "\\$this->log('${1|info,warning,error,debug|}', '${2:message}', [${3}]);",
+        "description": "Write to log"
+    },
+    "Queue Job": {
+        "prefix": "h2-queue",
+        "body": "\\$this->queue('${1:JobName}', [${2:'key' => \\$value}]);",
+        "description": "Push job to queue"
+    },
+    "Queue Job (Delayed)": {
+        "prefix": "h2-queue-delay",
+        "body": "\\$this->queue('${1:JobName}', [${2:'key' => \\$value}], delay: ${3:3600});",
+        "description": "Push delayed job to queue"
+    },
+    "Event Listen": {
+        "prefix": "h2-on",
+        "body": [
+            "\\$this->on('${1:event.name}', function(\\$data) {",
+            "    $2",
+            "});"
+        ],
+        "description": "Register event listener"
+    },
+    "Event Fire": {
+        "prefix": "h2-fire",
+        "body": "\\$this->fire('${1:event.name}', ${2:\\$data});",
+        "description": "Fire event"
+    },
+    "Request Get": {
+        "prefix": "h2-req-get",
+        "body": "\\$this->request->get('${1:key}', ${2:''});",
+        "description": "Get request parameter"
+    },
+    "Request Post": {
+        "prefix": "h2-req-post",
+        "body": "\\$this->request->post('${1:key}', ${2:''});",
+        "description": "Post request parameter"
+    },
+    "Request Is Post": {
+        "prefix": "h2-req-ispost",
+        "body": "\\$this->request->isPost()",
+        "description": "Check if POST request"
+    },
+    "Method with Int Param": {
+        "prefix": "h2-method-int",
+        "body": [
+            "public function ${1:show}(int \\$${2:id}): void",
+            "{",
+            "    $3",
+            "    \\$this->render();",
+            "}"
+        ],
+        "description": "Controller method with integer parameter"
+    },
+    "Method with String Param": {
+        "prefix": "h2-method-str",
+        "body": [
+            "public function ${1:view}(string \\$${2:slug}): void",
+            "{",
+            "    $3",
+            "    \\$this->render();",
+            "}"
+        ],
+        "description": "Controller method with string parameter"
+    },
+    "Pagination": {
+        "prefix": "h2-pagination",
+        "body": [
+            "\\$page = max(1, (int)(\\$_GET['page'] ?? 1));",
+            "\\$perPage = ${1:20};",
+            "\\$total = \\$this->db->table('${2:table}')->count();",
+            "\\$rows = \\$this->db->table('${2:table}')->order('id DESC')->limit(\\$perPage, (\\$page - 1) * \\$perPage)->fetchAll();",
+            "",
+            "\\$this->set('rows', \\$rows);",
+            "\\$this->set('page', \\$page);",
+            "\\$this->set('totalPages', ceil(\\$total / \\$perPage));"
+        ],
+        "description": "Pagination query pattern"
+    },
+    "Logger Static": {
+        "prefix": "h2-logger",
+        "body": "\\\\Lib\\\\Logger::${1|info,warning,error,debug|}('${2:message}', [${3}]);",
+        "description": "Static logger call"
+    }
+}
